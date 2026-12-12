@@ -1,0 +1,17 @@
+{
+  "name": "kinetic-hardware-exchange",
+  "version": "1.0.0",
+  "description": "Premium P2P Smartphone Buy, Sell & Swap Marketplace",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "animejs": "^3.2.2"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

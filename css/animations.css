@@ -1,0 +1,132 @@
+/* ============================================
+   KINETIC HARDWARE EXCHANGE - ANIMATIONS
+   IntersectionObserver-driven entrances,
+   card micro-interactions, reduced-motion safe
+   ============================================ */
+
+/* Scroll entrance states */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Staggered children */
+.stagger .reveal {
+  transition-delay: calc(var(--stagger-index, 0) * 80ms);
+}
+
+/* Card micro-interactions */
+.device-card .device-card-visual svg {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.device-card:hover .device-card-visual svg {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 12px rgba(255, 75, 75, 0.3));
+}
+
+/* Status pulse for verified badges */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.status-dot.verified {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Loading skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-elevated) 25%,
+    var(--surface-elevated-2) 50%,
+    var(--surface-elevated) 75%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: var(--radius-md);
+}
+
+/* Progress bars / active steps */
+@keyframes progress-fill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Kinetic grid node animation (Anime.js drives these, CSS as fallback) */
+.kinetic-node {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.kinetic-node.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes node-illuminate {
+  0% { fill: var(--border-structural); }
+  50% { fill: var(--signal-red); }
+  100% { fill: var(--border-structural); }
+}
+
+/* Connection path draw */
+@keyframes path-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.connection-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-left {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .kinetic-node {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .status-dot.verified,
+  .skeleton {
+    animation: none !important;
+  }
+
+  .device-card,
+  .device-card .device-card-visual svg,
+  .transaction-mode-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}
