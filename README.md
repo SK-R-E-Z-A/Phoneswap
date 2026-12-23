@@ -1,12 +1,12 @@
-# Kinetic Hardware Exchange
+# PhoneSwap (Kinetic Hardware Exchange)
 
-Premium P2P Smartphone Buy, Sell & Swap Marketplace
+A static prototype of a peer-to-peer marketplace for buying, selling and swapping smartphones.
 
-A static prototype marketplace for verified smartphone transactions with a dark technical aesthetic.
+This is a front-end prototype. There is no backend, no accounts and no payments. All listings, sellers and prices are made-up sample data.
 
 ## Features
 
-- **Buy & Sell**: List verified smartphones with full diagnostics
+- **Buy & Sell**: browse and list phones with condition and diagnostics details
 - **Swap Calculator**: Real-time swap value estimation
 - **Device Listings**: Detailed specs, condition, and seller info
 - **Dark Theme**: Custom property-based design system
@@ -37,7 +37,7 @@ The dev server runs at `http://localhost:5173/`.
 
 ## Sample Data
 
-Includes 12 verified device listings across iPhone, Samsung, Google Pixel, OnePlus, Oppo, Vivo, Xiaomi, and Redmi with full diagnostics, seller info, and IMEI/lock/FRP state.
+Includes 12 made-up device listings across iPhone, Samsung, Google Pixel, OnePlus, Oppo, Vivo, Xiaomi, and Redmi with full diagnostics, seller info, and IMEI/lock/FRP state.
 
 ---
 
