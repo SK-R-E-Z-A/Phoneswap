@@ -39,6 +39,11 @@ The dev server runs at `http://localhost:5173/`.
 
 Includes 12 made-up device listings across iPhone, Samsung, Google Pixel, OnePlus, Oppo, Vivo, Xiaomi, and Redmi with full diagnostics, seller info, and IMEI/lock/FRP state.
 
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). Copyright 2026 Saiful Kabir Reza.
+If you share this project or something built from it, keep the [NOTICE](NOTICE) file, which credits the author.
+
 ---
 
 Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
