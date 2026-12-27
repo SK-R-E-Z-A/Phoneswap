@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/design-system.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/polish.css">
 </head>
 <body class="theme-dark">
     <nav id="navbar"></nav>
@@ -14,34 +15,33 @@
     <main>
         <section id="hero">
             <div class="hero-content">
-                <p class="eyebrow">VERIFIED P2P HARDWARE EXCHANGE</p>
-                <h1>BUY. SELL. SWAP.<br>YOUR NEXT PHONE, YOUR NEXT DEAL.</h1>
-                <p class="subheading">Discover verified devices, compare fair offers, and trade with confidence.</p>
-                <p>A smarter way to trade smartphones. Explore detailed device disclosures, compare exchange offers, and make more informed decisions before handing over your phone.</p>
+                <p class="eyebrow" data-hero>VERIFIED P2P HARDWARE EXCHANGE</p>
+                <h1 data-hero>Buy. Sell. Swap.<br>Your next phone, your next deal.</h1>
+                <p class="subheading" data-hero>Discover verified devices, compare fair offers, and trade with confidence.</p>
+                <p data-hero>A smarter way to trade smartphones. Explore detailed device disclosures, compare exchange offers, and make more informed decisions before handing over your phone.</p>
 
-                <!-- Added stats section -->
-                <div class="hero-stats">
+                <div class="hero-stats" data-hero>
                     <div class="stat">
                         <span class="stat-value">1,200+</span>
                         <span class="stat-label">Verified Devices</span>
                     </div>
                     <div class="stat">
                         <span class="stat-value">RM 18M</span>
-                        <span class="stat-label">Total Transaction Value</span>
+                        <span class="stat-label">Transaction Value</span>
                     </div>
                     <div class="stat">
-                        <span class="stat-value">4.7</span>
+                        <span class="stat-value">4.7★</span>
                         <span class="stat-label">Avg. Seller Rating</span>
                     </div>
                 </div>
 
-                <div class="hero-cta">
+                <div class="hero-cta" data-hero>
                     <a href="browse.html" class="button-primary">Explore Phones</a>
                     <a href="list-device.html" class="button-secondary">List Your Device</a>
                 </div>
             </div>
 
-            <div class="hero-visual" id="swap-simulator-preview">
+            <div class="hero-visual" id="swap-simulator-preview" data-hero>
                 <div class="simulator-container">
                     <h3 class="simulator-title">Live Swap Calculator</h3>
                     <div id="simulator" class="simulator"></div>
@@ -49,16 +49,96 @@
             </div>
         </section>
 
-        <!-- New Featured Listings Section -->
-        <section id="featured-listings" class="section">
-            <div class="section-header">
-                <h2>Featured Devices</h2>
-                <p class="subheading">Curated selections from trusted sellers</p>
+        <!-- Trust pillars -->
+        <section class="trust-ticker reveal">
+            <div class="container">
+                <div class="trust-ticker-grid">
+                    <div class="trust-pillar">
+                        <span class="trust-pillar-number">01</span>
+                        <div class="trust-pillar-content">
+                            <h4>Verified Disclosures</h4>
+                            <p>Every listing includes diagnostics, battery health, and IMEI state.</p>
+                        </div>
+                    </div>
+                    <div class="trust-pillar">
+                        <span class="trust-pillar-number">02</span>
+                        <div class="trust-pillar-content">
+                            <h4>Fair Swap Pricing</h4>
+                            <p>Calculate instant cash top-ups based on exact condition grades.</p>
+                        </div>
+                    </div>
+                    <div class="trust-pillar">
+                        <span class="trust-pillar-number">03</span>
+                        <div class="trust-pillar-content">
+                            <h4>Secure Escrow</h4>
+                            <p>Funds and devices held under neutral inspection before handover.</p>
+                        </div>
+                    </div>
+                    <div class="trust-pillar">
+                        <span class="trust-pillar-number">04</span>
+                        <div class="trust-pillar-content">
+                            <h4>Trusted Sellers</h4>
+                            <p>Transparent trade history and response times on every profile.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div id="featured-grid" class="grid"></div>
         </section>
 
-        <!-- Other sections will be injected via JS or included -->
+        <!-- Featured listings -->
+        <section id="featured-listings">
+            <div class="section-header reveal">
+                <p class="section-eyebrow">CURATED INVENTORY</p>
+                <h2>Featured Devices</h2>
+                <p class="subheading">Hand-picked selections from trusted sellers</p>
+            </div>
+            <div id="featured-grid" class="grid"></div>
+            <div class="section-footer reveal">
+                <a href="browse.html" class="button-secondary">Browse all devices</a>
+            </div>
+        </section>
+
+        <!-- Ways to trade -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header reveal" style="text-align:center; margin-bottom: var(--space-2xl);">
+                    <p class="section-eyebrow">THREE WAYS TO TRADE</p>
+                    <h2 class="section-title">Buy outright, sell fast, or swap smart</h2>
+                </div>
+                <div class="transaction-modes">
+                    <a href="browse.html?deal=buy" class="transaction-mode-card buy reveal">
+                        <div class="transaction-mode-title">Buy</div>
+                        <p class="transaction-mode-description">Shop verified devices with full diagnostic disclosures and transparent seller histories.</p>
+                        <span class="transaction-mode-link">Browse to buy →</span>
+                    </a>
+                    <a href="list-device.html" class="transaction-mode-card sell reveal">
+                        <div class="transaction-mode-title">Sell</div>
+                        <p class="transaction-mode-description">List your phone in minutes with a structured studio that builds buyer trust.</p>
+                        <span class="transaction-mode-link">List a device →</span>
+                    </a>
+                    <a href="swap-simulator.html" class="transaction-mode-card swap reveal">
+                        <div class="transaction-mode-title">Swap</div>
+                        <p class="transaction-mode-description">Trade device-for-device and calculate the fair cash difference instantly.</p>
+                        <span class="transaction-mode-link">Open simulator →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA band -->
+        <section class="section">
+            <div class="container">
+                <div class="reveal" style="background: linear-gradient(135deg, var(--surface-elevated), var(--surface-elevated-2)); border: 1px solid var(--border-structural); border-radius: var(--radius-lg); padding: var(--space-2xl); text-align: center; position: relative; overflow: hidden;">
+                    <p class="section-eyebrow">GET STARTED</p>
+                    <h2 class="section-title" style="margin-bottom: var(--space-md);">Ready to trade your device?</h2>
+                    <p class="subheading" style="max-width: 520px; margin: 0 auto var(--space-xl);">Join a marketplace built on transparency. List in under two minutes or find your next phone today.</p>
+                    <div class="hero-cta" style="justify-content: center;">
+                        <a href="list-device.html" class="button-primary">List Your Device</a>
+                        <a href="how-it-works.html" class="button-secondary">How It Works</a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer id="footer"></footer>

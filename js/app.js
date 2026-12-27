@@ -96,7 +96,7 @@ function setupNavigation() {
     mobileMenu.hidden = isExpanded;
   });
 
-  searchBtn.addEventListener('click', openSearch);
+  searchBtn.addEventListener('click', () => window.openSearch?.());
 }
 
 function setupSearchOverlay(overlay) {
@@ -179,7 +179,42 @@ function injectFooter() {
   document.body.appendChild(footer);
 }
 
+// Site-wide scroll reveal — drives .reveal elements into view on scroll.
+// Pages that render cards async can call window.kineticReveal() again.
+function setupScrollReveal() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function run() {
+    const items = document.querySelectorAll('.reveal:not(.revealed)');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('revealed'));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+    items.forEach((el, i) => {
+      if (!el.style.getPropertyValue('--stagger-index')) {
+        el.style.setProperty('--stagger-index', i % 6);
+      }
+      observer.observe(el);
+    });
+  }
+
+  window.kineticReveal = run;
+  run();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   injectNavigation();
   injectFooter();
+  setupScrollReveal();
 });
